@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f6f7" />
+  <title>Shopify Smart Bundle &amp; Profit Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { opacity: 1; }
+    .focus-ring:focus { outline: 3px solid rgba(0,128,96,.22); border-color:#008060; }
+    .metric-card { transition: transform .18s ease, box-shadow .18s ease; }
+    .metric-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.07); }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f6f6f7] text-[#202223] antialiased">
+  <header class="border-b border-[#e1e3e5] bg-white">
+    <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4 sm:px-6">
+      <div class="grid h-9 w-9 place-items-center rounded-lg bg-[#008060] text-white" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor"><path d="M20.2 6.2c-.1-.1-.3-.2-.5-.2l-2-.2-1.5-1.5c-.2-.2-.5-.2-.7-.2l-1.3.3c-.4-1.2-1.2-2.3-2.6-2.3h-.1c-.4-.5-.9-.8-1.5-.8-3.7 0-5.5 4.6-6.1 7l-2 .6c-.6.2-.6.2-.7.8L.4 20.2l14.4 2.5 7.8-1.7L20.2 6.2ZM11.1 4.6c-.8.2-1.7.5-2.4.8.4-1.5 1.2-3.1 2.2-3.7.3.6.3 1.7.2 2.9Zm-.9-4c.2 0 .4.1.6.2-1.4 1-2.2 3.2-2.6 5.1-.8.3-1.6.6-2.2.8.7-2.6 2.1-6.1 4.2-6.1Zm2.4 4.2c.1-.9.1-2.1-.2-3.1.8.2 1.2 1.1 1.5 1.9l-1.3 1.2Z"/></svg>
+      </div>
+      <div><p class="text-xs font-semibold uppercase tracking-[.12em] text-[#6d7175]">Merchant tools</p><h1 class="text-sm font-semibold sm:text-base">Shopify Smart Bundle &amp; Profit Calculator</h1></div>
+      <span class="ml-auto hidden rounded-full bg-[#e3f1ec] px-3 py-1 text-xs font-semibold text-[#006e52] sm:inline-flex">Bundle planner</span>
+    </div>
+  </header>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div class="mb-7 max-w-2xl">
+      <p class="mb-2 text-sm font-semibold text-[#008060]">Plan a smarter offer</p>
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Know your numbers before you bundle.</h2>
+      <p class="mt-2 text-sm leading-6 text-[#6d7175] sm:text-base">Adjust your product pricing and discount to see how a bundle affects profit, margin, and advertising efficiency.</p>
+    </div>
+    <div class="grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
+      <section class="rounded-xl border border-[#e1e3e5] bg-white p-5 shadow-sm sm:p-6" aria-labelledby="inputs-title">
+        <div class="mb-6 flex items-start justify-between gap-3"><div><h3 id="inputs-title" class="text-base font-semibold">Bundle details</h3><p class="mt-1 text-sm text-[#6d7175]">Enter the economics for one bundle.</p></div><span class="rounded-md bg-[#f1f2f3] px-2.5 py-1 text-xs font-medium text-[#61666a]">Per bundle</span></div>
+        <div class="space-y-5">
+          <label class="block" for="cost"><span class="mb-1.5 block text-sm font-medium">Product cost</span><span class="relative block"><span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-[#6d7175]" id="currency-symbol">$</span><input id="cost" class="focus-ring w-full rounded-lg border border-[#8c9196] bg-white py-2.5 pl-8 pr-3 text-sm" type="number" min="0" step="0.01" value="24" inputmode="decimal" aria-describedby="cost-help" /></span><span id="cost-help" class="mt-1.5 block text-xs text-[#6d7175]">Your total product cost for the bundle.</span></label>
+          <label class="block" for="price"><span class="mb-1.5 block text-sm font-medium">Selling price</span><span class="relative block"><span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-[#6d7175] currency">$</span><input id="price" class="focus-ring w-full rounded-lg border border-[#8c9196] bg-white py-2.5 pl-8 pr-3 text-sm" type="number" min="0" step="0.01" value="60" inputmode="decimal" aria-describedby="price-help" /></span><span id="price-help" class="mt-1.5 block text-xs text-[#6d7175]">The combined price before the bundle discount.</span></label>
+          <label class="block" for="discount"><span class="mb-1.5 block text-sm font-medium">Bundle discount</span><span class="relative block"><input id="discount" class="focus-ring w-full rounded-lg border border-[#8c9196] bg-white py-2.5 pl-3 pr-10 text-sm" type="number" min="0" max="100" step="0.5" value="15" inputmode="decimal" aria-describedby="discount-help" /><span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-[#6d7175]">%</span></span><span id="discount-help" class="mt-1.5 block text-xs text-[#6d7175]">Discount applied to the combined selling price.</span></label>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#e1e3e5] pt-4"><label for="currency" class="text-sm font-medium">Currency</label><select id="currency" class="focus-ring rounded-lg border border-[#8c9196] bg-white px-3 py-2 text-sm"><option value="USD">USD — $</option><option value="CAD">CAD — CA$</option><option value="EUR">EUR — €</option><option value="GBP">GBP — £</option><option value="AUD">AUD — A$</option><option value="INR">INR — ₹</option></select><button id="reset" type="button" class="ml-auto text-sm font-medium text-[#006e52] underline-offset-2 hover:underline">Reset defaults</button></div>
+        </div>
+      </section>
+      <section class="rounded-xl border border-[#e1e3e5] bg-white p-5 shadow-sm sm:p-6" aria-labelledby="results-title" aria-live="polite">
+        <div class="mb-5 flex items-start justify-between"><div><h3 id="results-title" class="text-base font-semibold">Your bundle snapshot</h3><p class="mt-1 text-sm text-[#6d7175]">Updates as you edit your offer.</p></div><span id="status" class="rounded-full bg-[#e3f1ec] px-2.5 py-1 text-xs font-semibold text-[#006e52]">Healthy margin</span></div>
+        <div class="mb-4 rounded-lg bg-[#f6f6f7] p-4"><div class="flex items-center justify-between text-sm"><span class="text-[#6d7175]">Discounted bundle price</span><span id="discounted-price" class="font-semibold">$51.00</span></div><div class="mt-2 flex items-center justify-between text-sm"><span class="text-[#6d7175]">You save</span><span id="savings" class="font-medium text-[#006e52]">$9.00 (15%)</span></div></div>
+        <div class="grid grid-cols-2 gap-3">
+          <article class="metric-card rounded-lg border border-[#e1e3e5] p-4"><p class="text-xs font-medium text-[#6d7175]">Profit per bundle</p><p id="profit" class="mt-2 text-xl font-bold tracking-tight">$27.00</p><p class="mt-1 text-xs text-[#6d7175]">After product cost</p></article>
+          <article class="metric-card rounded-lg border border-[#e1e3e5] p-4"><p class="text-xs font-medium text-[#6d7175]">Profit margin</p><p id="margin" class="mt-2 text-xl font-bold tracking-tight">52.9%</p><p class="mt-1 text-xs text-[#6d7175]">Of discounted price</p></article>
+          <article class="metric-card col-span-2 rounded-lg border border-[#e1e3e5] p-4"><div class="flex items-start justify-between gap-2"><div><p class="text-xs font-medium text-[#6d7175]">Break-even ROAS</p><p id="roas" class="mt-2 text-xl font-bold tracking-tight">1.89×</p><p class="mt-1 text-xs text-[#6d7175]">Revenue ÷ allowable ad spend at break-even</p></div><span class="mt-1 rounded-md bg-[#f1f2f3] px-2 py-1 text-xs text-[#61666a]">Ad spend cap <span id="ad-cap" class="font-semibold">$27.00</span></span></div></article>
+        </div>
+        <div id="validation" class="mt-4 hidden rounded-lg bg-[#fff4e5] px-3 py-2 text-sm text-[#8a6116]" role="alert"></div>
+        <div class="mt-5 border-t border-[#e1e3e5] pt-5"><div class="mb-2 flex items-center justify-between"><div><h4 class="text-sm font-semibold">Sample discount code</h4><p class="mt-1 text-xs text-[#6d7175]">A ready-to-use idea for your promotion.</p></div><button id="generate" type="button" class="rounded-lg border border-[#8c9196] bg-white px-3 py-2 text-xs font-semibold hover:bg-[#f6f6f7]">Generate new</button></div><div class="flex items-center gap-2 rounded-lg border border-dashed border-[#8c9196] bg-[#fafbfb] p-3"><code id="code" class="flex-1 text-sm font-bold tracking-[.12em]">BUNDLE15</code><button id="copy" type="button" class="rounded-md px-2.5 py-1.5 text-xs font-semibold text-[#006e52] hover:bg-[#e3f1ec]">Copy code</button></div><p id="copy-note" class="mt-1.5 min-h-4 text-xs text-[#6d7175]" aria-live="polite"></p></div>
+      </section>
+    </div>
+    <p class="mt-6 text-center text-xs leading-5 text-[#6d7175]">Estimates exclude shipping, payment processing, taxes, and other operating costs. Break-even ROAS assumes product cost is the only variable cost.</p>
+    <footer class="mt-8 border-t border-[#e1e3e5] pt-4 text-center text-xs text-[#8c9196]">A planning tool for your next great bundle.</footer>
+  </main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fields = [$("cost"), $("price"), $("discount")];
+  let currency = "USD";
+  const symbols = {USD:"$",CAD:"CA$",EUR:"€",GBP:"£",AUD:"A$",INR:"₹"};
+  const money = (value) => new Intl.NumberFormat(undefined, {style:"currency", currency, minimumFractionDigits:2, maximumFractionDigits:2}).format(Number.isFinite(value) ? value : 0);
+  function update() {
+    const cost = Math.max(0, Number($("cost").value) || 0);
+    const price = Math.max(0, Number($("price").value) || 0);
+    const rawDiscount = Number($("discount").value);
+    const discount = Math.min(100, Math.max(0, Number.isFinite(rawDiscount) ? rawDiscount : 0));
+    const finalPrice = price * (1 - discount / 100);
+    const profit = finalPrice - cost;
+    const margin = finalPrice > 0 ? profit / finalPrice * 100 : null;
+    const roas = profit > 0 ? finalPrice / profit : null;
+    $("discounted-price").textContent = money(finalPrice);
+    $("savings").textContent = `${money(price - finalPrice)} (${discount.toLocaleString(undefined,{maximumFractionDigits:2})}%)`;
+    $("profit").textContent = money(profit);
+    $("profit").className = `mt-2 text-xl font-bold tracking-tight ${profit < 0 ? "text-[#d72c0d]" : "text-[#202223]"}`;
+    $("margin").textContent = margin === null ? "—" : `${margin.toFixed(1)}%`;
+    $("roas").textContent = roas === null ? "N/A" : `${roas.toFixed(2)}×`;
+    $("ad-cap").textContent = money(Math.max(0, profit));
+    const status = $("status");
+    if (profit < 0) { status.textContent = "Loss on each bundle"; status.className = "rounded-full bg-[#fff4f4] px-2.5 py-1 text-xs font-semibold text-[#d72c0d]"; }
+    else if (margin !== null && margin < 20) { status.textContent = "Low margin"; status.className = "rounded-full bg-[#fff4e5] px-2.5 py-1 text-xs font-semibold text-[#8a6116]"; }
+    else { status.textContent = "Healthy margin"; status.className = "rounded-full bg-[#e3f1ec] px-2.5 py-1 text-xs font-semibold text-[#006e52]"; }
+    const validation = $("validation");
+    if (price <= 0) { validation.textContent = "Add a selling price above zero to calculate margin and break-even ROAS."; validation.classList.remove("hidden"); }
+    else if (discount >= 100) { validation.textContent = "A 100% discount leaves no revenue, so profit margin and break-even ROAS cannot be calculated."; validation.classList.remove("hidden"); }
+    else if (profit <= 0) { validation.textContent = "This offer does not cover product cost. Lower the discount or increase the selling price to reach break-even."; validation.classList.remove("hidden"); }
+    else { validation.textContent = ""; validation.classList.add("hidden"); }
+    $("code").textContent = `BUNDLE${Math.round(discount)}`;
+  }
+  fields.forEach(field => field.addEventListener("input", update));
+  $("currency").addEventListener("change", (event) => { currency = event.target.value; document.querySelectorAll(".currency").forEach(el => el.textContent = symbols[currency]); $("currency-symbol").textContent = symbols[currency]; update(); });
+  $("reset").addEventListener("click", () => { $("cost").value = "24"; $("price").value = "60"; $("discount").value = "15"; $("currency").value = "USD"; currency = "USD"; document.querySelectorAll(".currency").forEach(el => el.textContent = "$ ".trim()); $("currency-symbol").textContent = "$"; $("copy-note").textContent = ""; update(); });
+  $("generate").addEventListener("click", () => { const discount = Math.min(100, Math.max(0, Number($("discount").value) || 0)); const suffix = Math.random().toString(36).slice(2, 6).toUpperCase(); $("code").textContent = `BUNDLE${Math.round(discount)}-${suffix}`; $("copy-note").textContent = "New sample code generated."; });
+  $("copy").addEventListener("click", async () => { const code = $("code").textContent; try { await navigator.clipboard.writeText(code); $("copy-note").textContent = "Code copied to clipboard."; } catch { const range = document.createRange(); range.selectNodeContents($("code")); const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); $("copy-note").textContent = "Select and copy the highlighted code."; } });
+  update();
+})();
+</script>
+</body>
+</html>
